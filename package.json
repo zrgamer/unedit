@@ -1,6 +1,6 @@
 {
   "name": "unedit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Recover the edit from a finished video and its raw footage: find where every shot came from (source file, timecode, speed, crop) by sound and picture. Exports EDL / FCP XML and rebuilds a synced before/after video.",
   "type": "module",
   "bin": {

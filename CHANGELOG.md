@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-06)
+
+- Speed detection: the 2.5 s windows now always check the whole speed grid, so a sped-up final is found on every ffmpeg build (it was missed on macOS)
+- The speed evidence is printed in the log
+- CI on Linux and macOS, Node 20 and 22
+
 ## 0.1.0 (2026-12-06)
 
 First public release.
