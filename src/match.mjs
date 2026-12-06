@@ -325,12 +325,15 @@ export function matchAll(finalF, raws, log = () => {}) {
   let best = solve(finalF, raws, rc, rcp, rfp, log), speed = 1;
   // was the final sped up / slowed down in the edit (a very common "tighten the talking" trick)?
   const G = [0.85, 0.9, 0.94, 1, 1.04, 1.07, 1.1, 1.13, 1.16, 1.2, 1.25, 1.3];
-  let d = detectSpeed(finalF, raws, rfp, best.states, best.segs, G);
-  if (d.speed !== 1 && d.gain > 0.005) { // a hint is enough here: the long windows below decide
-    // 1 s windows find the neighbourhood; 2.5 s windows tell 1.04x from 1.08x (the drift adds up over the window)
-    const around = (c, step, k) => [...Array(2 * k + 1).keys()].map((i) => Math.round((c + (i - k) * step) * 1000) / 1000).filter((x) => x >= 0.8 && x <= 1.35);
-    const d1 = detectSpeed(finalF, raws, rfp, best.states, best.segs, [...new Set([1, ...around(d.speed, 0.01, 6)])], 250);
-    const d2 = detectSpeed(finalF, raws, rfp, best.states, best.segs, [...new Set([1, ...around(d1.speed, 0.0025, 4)])], 250);
+  // 1 s windows give a hint; 2.5 s windows decide, because over a longer window a few percent of drift adds up
+  // to a clear loss (they tell 1.04x from 1.08x). The long windows always look at the whole grid: the 1 s hint
+  // alone is too weak on some audio codecs.
+  const around = (c, step, k) => [...Array(2 * k + 1).keys()].map((i) => Math.round((c + (i - k) * step) * 1000) / 1000).filter((x) => x >= 0.8 && x <= 1.35);
+  const d = detectSpeed(finalF, raws, rfp, best.states, best.segs, G);
+  const d1 = detectSpeed(finalF, raws, rfp, best.states, best.segs, [...new Set([...G, ...(d.speed !== 1 ? around(d.speed, 0.01, 6) : [])])], 250);
+  log(`speed hint ${d.speed}x (+${d.gain.toFixed(3)}), long windows ${d1.speed}x (+${d1.gain.toFixed(3)})`);
+  if (d1.speed !== 1 && d1.gain > 0.02) {
+    const d2 = detectSpeed(finalF, raws, rfp, best.states, best.segs, [...new Set([1, ...around(d1.speed, 0.01, 3), ...around(d1.speed, 0.0025, 4)])], 250);
     const s = d2.speed;
     if (s !== 1) {
       // candidates from the first pass moved onto the re-timed final's clock, plus a fresh global search at that
