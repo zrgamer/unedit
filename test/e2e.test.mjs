@@ -69,9 +69,10 @@ test("recovers a cut with punch-ins, a vertical crop, jump cuts, a grade, music 
 
 test("finds the speed when the whole final was sped up (1.08x)", { timeout: 600_000 }, async () => {
   const { final, raws, truth } = await makeSynth(dir, { speed: 1.08 });
-  const a = await analyze({ final, raws });
+  const logs = [];
+  const a = await analyze({ final, raws, log: (m) => logs.push(m) });
   const speeds = a.cuts.filter((c) => !c.voiceOver).map((c) => c.speed);
-  assert.ok(speeds.every((s) => Math.abs(s - 1.08) <= 0.01), `speed found: ${[...new Set(speeds)].join(", ")}`);
+  assert.ok(speeds.every((s) => Math.abs(s - 1.08) <= 0.01), `speed found: ${[...new Set(speeds)].join(", ")} | ${logs.filter((m) => /speed|plays/.test(m)).join(" | ")}`);
   const acc = accuracy(a, truth, 0.15);
   assert.ok(acc >= 0.85, `source + timing right on ${(acc * 100).toFixed(1)}% of the final`);
 });

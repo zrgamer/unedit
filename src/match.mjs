@@ -326,7 +326,7 @@ export function matchAll(finalF, raws, log = () => {}) {
   // was the final sped up / slowed down in the edit (a very common "tighten the talking" trick)?
   const G = [0.85, 0.9, 0.94, 1, 1.04, 1.07, 1.1, 1.13, 1.16, 1.2, 1.25, 1.3];
   let d = detectSpeed(finalF, raws, rfp, best.states, best.segs, G);
-  if (d.speed !== 1 && d.gain > 0.02) {
+  if (d.speed !== 1 && d.gain > 0.005) { // a hint is enough here: the long windows below decide
     // 1 s windows find the neighbourhood; 2.5 s windows tell 1.04x from 1.08x (the drift adds up over the window)
     const around = (c, step, k) => [...Array(2 * k + 1).keys()].map((i) => Math.round((c + (i - k) * step) * 1000) / 1000).filter((x) => x >= 0.8 && x <= 1.35);
     const d1 = detectSpeed(finalF, raws, rfp, best.states, best.segs, [...new Set([1, ...around(d.speed, 0.01, 6)])], 250);
@@ -340,6 +340,7 @@ export function matchAll(finalF, raws, log = () => {}) {
       const alt = solve(SF, raws, rc, rcp, rfp, () => {}, moved.concat(globalCands(SF, raws, rc, rcp, rfp, () => {})));
       // accept when the re-timed match is clearly better, or when the long windows clearly prefer that speed
       // and the re-timed match is at least as good (the long-window test is the sharper of the two)
+      log(`speed check: ${s}x (window gain ${d2.gain.toFixed(3)}, match quality ${alt.quality.toFixed(3)} vs ${best.quality.toFixed(3)} at 1x)`);
       if (alt.quality > best.quality * 1.06 || (d2.gain >= 0.05 && alt.quality >= best.quality)) { best = alt; speed = s; log(`the final plays at ${s}x of the raw: matched at that speed`); }
     }
   }
