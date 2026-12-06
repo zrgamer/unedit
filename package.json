@@ -1,0 +1,46 @@
+{
+  "name": "unedit",
+  "version": "0.1.0",
+  "description": "Recover the edit from a finished video and its raw footage: find where every shot came from (source file, timecode, speed, crop) by sound and picture. Exports EDL / FCP XML and rebuilds a synced before/after video.",
+  "type": "module",
+  "bin": {
+    "unedit": "bin/unedit.mjs"
+  },
+  "exports": "./src/index.mjs",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "video",
+    "edit",
+    "edl",
+    "fcpxml",
+    "premiere",
+    "davinci-resolve",
+    "ffmpeg",
+    "audio-fingerprint",
+    "conform",
+    "before-after",
+    "reverse-engineering",
+    "video-editing"
+  ],
+  "license": "MIT",
+  "author": "zrgamer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zrgamer/unedit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zrgamer/unedit/issues"
+  },
+  "homepage": "https://github.com/zrgamer/unedit#readme"
+}
