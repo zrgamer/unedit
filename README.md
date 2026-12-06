@@ -1,5 +1,7 @@
 # unedit
 
+[![CI](https://github.com/zrgamer/unedit/actions/workflows/ci.yml/badge.svg)](https://github.com/zrgamer/unedit/actions/workflows/ci.yml)
+
 **Recover the edit from a finished video and its raw footage.**
 
 You have the exported final and the camera files it was cut from, but no project file: it was lost, it came
@@ -101,7 +103,7 @@ a 9:16 crop from 16:9, jump cuts of 0.7 and 0.8 s, a colour grade, a music bed a
 | Case | Source file + source time right (±0.1 s) | Picture cuts | Crop windows |
 |---|---|---|---|
 | Final at normal speed | 99.7% of the final | exact to the frame (the jump cut with no picture change: 2 frames off) | within 2 px |
-| Whole final sped up 1.08x | 89.3% (±0.15 s), speed found as 1.075x | — | — |
+| Whole final sped up 1.08x | 89.3% (±0.15 s); speed found as 1.075x (1.065x with the macOS ffmpeg build) | — | — |
 
 Real footage is messier than this test, and also easier in one way: real speech is more distinctive than synthetic
 syllables. Bug reports with numbers are very welcome.
