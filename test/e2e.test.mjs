@@ -29,6 +29,7 @@ function accuracy(a, truth, tol = 0.1) {
 test("recovers a cut with punch-ins, a vertical crop, jump cuts, a grade, music and voice-over", { timeout: 600_000 }, async () => {
   const { final, raws, truth } = await makeSynth(dir);
   const a = await analyze({ final, raws });
+  assert.ok(a.cuts.every((c) => c.speed === 1), "no speed change reported on a normal-speed final");
   const acc = accuracy(a, truth);
   assert.ok(acc >= 0.95, `source + timing right on ${(acc * 100).toFixed(1)}% of the final`);
 

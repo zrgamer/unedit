@@ -338,7 +338,9 @@ export function matchAll(finalF, raws, log = () => {}) {
       const SF = stretch(finalF, s);
       const moved = best.cands.map((c) => ({ ...c, off: Math.round(c.t + c.off - c.t * s), t: Math.round(c.t * s) }));
       const alt = solve(SF, raws, rc, rcp, rfp, () => {}, moved.concat(globalCands(SF, raws, rc, rcp, rfp, () => {})));
-      if (alt.quality > best.quality * 1.06) { best = alt; speed = s; log(`the final plays at ${s}x of the raw: matched at that speed`); }
+      // accept when the re-timed match is clearly better, or when the long windows clearly prefer that speed
+      // and the re-timed match is at least as good (the long-window test is the sharper of the two)
+      if (alt.quality > best.quality * 1.06 || (d2.gain >= 0.05 && alt.quality >= best.quality)) { best = alt; speed = s; log(`the final plays at ${s}x of the raw: matched at that speed`); }
     }
   }
   return best.segs.map((g) => {
